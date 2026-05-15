@@ -1,0 +1,133 @@
+
+<div class="container" *ngIf="!showForm">
+    <div class="clearfix def-addIcon-relative text-right ">
+      <button class="btn addBtnsNew" (click)="addAccount()">
+        <span matTooltip="Add Notes" matTooltipPosition="above">
+          <i class="fa fa-plus"></i>
+        </span>
+      </button>
+    </div>
+<div class="clearfix clsDxDataGridTable clsDxtableHeading clsDxDataActionMenuTable">
+    <dx-data-grid
+    id="gridContainer"
+    [dataSource]="Accountlist"
+    [showBorders]="true"
+    [rowAlternationEnabled]="true"
+    [showColumnLines]="true"
+    [showRowLines]="true"
+    [columnAutoWidth]="true"
+    [allowColumnReordering]="true"
+    [allowColumnResizing]="true">
+  
+    <dxo-export [enabled]="true" [formats]="['pdf', 'xlsx', 'csv']"></dxo-export>
+  
+    <dxo-search-panel [visible]="true" [highlightCaseSensitive]="false"></dxo-search-panel>
+    <dxo-filter-row [visible]="true"></dxo-filter-row>
+    <dxo-header-filter [visible]="true"></dxo-header-filter>
+  
+    <dxo-paging [pageSize]="5"></dxo-paging>
+    <dxi-column dataField="accountid" caption="Account ID"></dxi-column>
+    <dxi-column dataField="companyname" caption="Company Name"></dxi-column>
+    <dxi-column dataField="ownername" caption="Owner Name"></dxi-column>
+    <dxi-column dataField="ownermobile" caption="Owner Mobile"></dxi-column>
+    <dxi-column dataField="owneremail" caption="Owner Email"></dxi-column>
+    <dxi-column dataField="companyaddress" caption="Company Address"></dxi-column>
+    <dxi-column dataField="companycity" caption="City"></dxi-column>
+    <dxi-column dataField="companystate" caption="State"></dxi-column>
+    <dxi-column dataField="companycountry" caption="Country"></dxi-column>
+  
+    <dxi-column caption="Actions" alignment="center" [width]="150" cellTemplate="actionTemplate"></dxi-column>
+  
+    <div *dxTemplate="let data of 'actionTemplate'" class="action-buttons">
+      <button class="icon-btn edit-btn" title="Edit" (click)="editCompany(data)" >
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 20h9"></path>
+              <path d="M16.5 3.5a2.121 2.121 0 1 1 3 3L7 19l-4 1 1-4Z"></path>
+          </svg>
+      </button>
+  
+      <button class="icon-btn delete-btn"  title="Delete" (click)="deleteCompany(data)">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 6h18"></path>
+              <path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+              <path d="m10 11 1 9"></path>
+              <path d="m14 11-1 9"></path>
+              <path d="M4 6l1 14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2l1-14"></path>
+          </svg>
+      </button>
+  
+      <button class="icon-btn view-btn"  title="View" (click)="editCompany(data)">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 12s-3.5 6-9 6-9-6-9-6 3.5-6 9-6 9 6 9 6Z"></path>
+              <circle cx="12" cy="12" r="3"></circle>
+          </svg>
+      </button>
+  </div>
+  
+  </dx-data-grid>
+    </div>
+</div>
+    <div class="container" *ngIf="showForm">
+        <div class="card p-4 shadow-sm">
+            <form [formGroup]="AccountForm" (ngSubmit)="onSubmit()">
+                <div class="row">
+                    <div class="col-md-4">
+                        <label for="accountid">Account Id<span class="text-danger">*</span></label>
+                        <input type="text" id="accountid" formControlName="accountid" class="form-control"
+                            placeholder="Enter Account Id" />
+                    </div>
+                    <div class="col-md-4">
+                        <label for="companyname">Company Name<span class="text-danger">*</span></label>
+                        <input type="text" id="companyname" formControlName="companyname" class="form-control"
+                            placeholder="Enter Account Id" />
+                    </div>
+                    <div class="col-md-4">
+                        <label for="ownername">Owner Name<span class="text-danger">*</span></label>
+                        <input type="text" id="ownername" formControlName="ownername" class="form-control"
+                            placeholder="Enter Account Id" />
+                    </div>
+
+                </div>
+                <div class="row">
+                    <div class="col-md-4">
+                        <label for="ownermobile">Owner Mobile<span class="text-danger">*</span></label>
+                        <input type="text" id="ownermobile" formControlName="ownermobile" class="form-control"
+                            placeholder="Enter Owner Mobile" />
+                    </div>
+                    <div class="col-md-4">
+                        <label for="owneremail">Owner Email<span class="text-danger">*</span></label>
+                        <input type="text" id="owneremail" formControlName="owneremail" class="form-control"
+                            placeholder="Enter Owner Email" />
+                    </div>
+                    <div class="col-md-4">
+                        <label for="companyaddress">Company Address<span class="text-danger">*</span></label>
+                        <input type="text" id="companyaddress" formControlName="companyaddress" class="form-control"
+                            placeholder="Enter Company Address" />
+                    </div>
+
+                </div>
+                <div class="row">
+                    <div class="col-md-4">
+                        <label for="companycity">City<span class="text-danger">*</span></label>
+                        <input type="text" id="companycity" formControlName="companycity" class="form-control"
+                            placeholder="Enter City" />
+                    </div>
+                    <div class="col-md-4">
+                        <label for="companystate">State<span class="text-danger">*</span></label>
+                        <input type="text" id="companystate" formControlName="companystate" class="form-control"
+                            placeholder="Enter State" />
+                    </div>
+                    <div class="col-md-4">
+                        <label for="companycountry">County<span class="text-danger">*</span></label>
+                        <input type="text" id="companycountry" formControlName="companycountry" class="form-control"
+                            placeholder="Enter County" />
+                    </div>
+
+                </div>
+                <div class="text-center mt-4">
+                    <button type="submit" class="btn btn-success px-5" >{{ isEditMode ? 'update' : 'submit'}}</button>
+                    
+                  </div>
+            </form>
+        </div>
+    </div>

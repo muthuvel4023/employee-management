@@ -1,0 +1,137 @@
+<div class="container" *ngIf="!showForm">
+    <div class="clearfix def-addIcon-relative text-right ">
+      <button class="btn addBtnsNew" (click)="addUserRole()" >
+        <span matTooltip="Add Notes" matTooltipPosition="above">
+          <i class="fa fa-plus"></i>
+        </span>
+      </button>
+    </div>
+    <div class="clearfix clsDxDataGridTable clsDxtableHeading clsDxDataActionMenuTable">
+  
+        <dx-data-grid
+        id="gridContainer"
+        [dataSource]="UserRoleList"
+        [showBorders]="true"
+        [rowAlternationEnabled]="true"
+        [showColumnLines]="true"
+        [showRowLines]="true"
+        [columnAutoWidth]="true"
+        [allowColumnReordering]="true"
+        [allowColumnResizing]="true">
+      
+        <!-- Export Options -->
+        <dxo-export [enabled]="true" [formats]="['pdf', 'xlsx', 'csv']"></dxo-export>
+      
+        <!-- Search & Filtering -->
+        <dxo-search-panel [visible]="true" [highlightCaseSensitive]="false"></dxo-search-panel>
+        <dxo-filter-row [visible]="true"></dxo-filter-row>
+        <dxo-header-filter [visible]="true"></dxo-header-filter>
+      
+        <dxo-paging [pageSize]="5"></dxo-paging>
+      
+        <dxi-column caption="User Id" cellTemplate="useridTemplate" dataField="userroleid"></dxi-column>
+        <dxi-column caption="Role Name" cellTemplate="rolenameTemplate"  dataField="userrolename"></dxi-column>
+        <dxi-column caption="Role Active" cellTemplate="roleactiveTemplate"  dataField="userroleisactive"></dxi-column>
+        <dxi-column caption="Instance Id" cellTemplate="instanceidTemplate"  dataField="instanceid"></dxi-column>
+        <dxi-column caption="Account Id" cellTemplate="accountidTemplate"  dataField="accountid"></dxi-column>
+        <dxi-column caption="Actions" alignment="center" [width]="150" cellTemplate="actionTemplate"></dxi-column>
+      
+        <div *dxTemplate="let data of 'useridTemplate'">
+          <span>{{ data.data.userroleid || 'N/A'  }}</span>
+        </div>
+      
+        <div *dxTemplate="let data of 'rolenameTemplate'">
+          <span>{{ data.data.userrolename || 'N/A'  }}</span>
+        </div>
+        <div *dxTemplate="let data of 'roleactiveTemplate'">
+          <span>{{ data.data.userroleisactive || 'N/A'  }}</span>
+        </div>
+      
+        <div *dxTemplate="let data of 'instanceidTemplate'">
+          <span>{{ data.data.instanceid || 'N/A'  }}</span>
+        </div>
+      
+        <div *dxTemplate="let data of 'accountidTemplate'">
+          <span>{{ data.data.accountid || 'N/A'  }}</span>
+        </div>
+    
+      
+        <div *dxTemplate="let data of 'actionTemplate'" class="action-buttons">
+          <button class="icon-btn edit-btn" (click)="editUserRole(data.data)" title="Edit">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 20h9"></path>
+                  <path d="M16.5 3.5a2.121 2.121 0 1 1 3 3L7 19l-4 1 1-4Z"></path>
+              </svg>
+          </button>
+      
+          <button class="icon-btn delete-btn" (click)="deleteUserRole(data.data)" title="Delete">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M3 6h18"></path>
+                  <path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+                  <path d="m10 11 1 9"></path>
+                  <path d="m14 11-1 9"></path>
+                  <path d="M4 6l1 14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2l1-14"></path>
+              </svg>
+          </button>
+      
+          <button class="icon-btn view-btn" (click)="viewUserRole(data.data)"  title="View" [disabled]="showForm">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 12s-3.5 6-9 6-9-6-9-6 3.5-6 9-6 9 6 9 6Z"></path>
+                  <circle cx="12" cy="12" r="3"></circle>
+              </svg>
+          </button>
+      </div>
+      
+      
+      </dx-data-grid>
+      </div>
+    </div>
+    
+    <div class="container" *ngIf="showForm">
+      <div class="card p-4 shadow-sm">
+        <form [formGroup]="UserRoleForm" (ngSubmit)="onSubmit()">
+          <div class="row">
+            <div class="col-md-4">
+              <label for="companyname">User Id <span class="text-danger">*</span></label>
+              <input type="text" id="userroleid" formControlName="userroleid" class="form-control" placeholder="Enter User Role Id" />
+            </div>
+    
+            <div class="col-md-4">
+              <label for="ownername">Role Name <span class="text-danger">*</span></label>
+              <input type="text" id="userrolename" formControlName="userrolename" class="form-control" placeholder="Enter userrole name" />
+            </div>
+    
+            <div class="col-md-4">
+              <label for="userroleisactive">Role Active <span class="text-danger">*</span></label>
+              <select formControlName="userroleisactive" class="form-control" placeholder="Select Status">
+                <option value="" disabled>Select User Role Active</option>
+                <option value="true">Yes</option>
+                <option value="false">No</option>
+              </select>
+            </div>
+            
+    </div>
+          <div class="row mt-3">
+            <div class="col-md-4">
+              <label for="owneremail">Account Id <span class="text-danger">*</span></label>
+              <input type="email" id="accountid" formControlName="accountid" class="form-control" placeholder="Enter accountid" />
+            </div>
+    
+            <div class="col-md-4">
+              <label for="owneraddress">Instance Id<span class="text-danger">*</span></label>
+              <input type="text" id="instanceid" formControlName="instanceid" class="form-control" placeholder="Enter instanceid" />
+            </div>
+    
+         </div>
+    
+       
+    
+          <div class="text-center mt-4">
+            <button type="submit" class="btn btn-success px-5">{{ isEditMode ? 'Update' : 'Submit' }}</button>
+          </div>
+        </form>
+      </div>
+    </div>
+    
+    
+    
